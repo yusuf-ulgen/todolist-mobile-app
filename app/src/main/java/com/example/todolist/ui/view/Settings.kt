@@ -51,6 +51,16 @@ class Settings : AppCompatActivity() {
             startActivity(intent)
         }
 
+        // Hesap silme talebi sayfasını açar (Google Play hesap silme şartı)
+        binding.deleteAccountButton.setOnClickListener {
+            try {
+                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.yusufulgen.com/todolist-delete-account/"))
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Sayfa açılamadı. Bir tarayıcı yüklü olduğundan emin olun.", Toast.LENGTH_LONG).show()
+            }
+        }
+
         // Admin Feedback Tıklama İşlemi
         binding.feedbackListButton.setOnClickListener {
             val user = FirebaseAuth.getInstance().currentUser

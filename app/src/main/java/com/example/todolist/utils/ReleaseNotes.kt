@@ -23,7 +23,8 @@ object ReleaseNotes {
                                 version = "1.8",
                                 features =
                                         listOf(
-                                                "Android 16 uyumluluğu sağlandı."
+                                                "1) Android 16 uyumluluğu sağlandı.",
+                                                "2) Ayarlar'a hesap silme seçeneği eklendi."
                                         )
                         ),
                         ReleaseNote(
