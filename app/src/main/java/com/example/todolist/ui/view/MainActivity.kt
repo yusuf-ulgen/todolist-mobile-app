@@ -27,6 +27,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
 import android.widget.EditText
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -103,6 +104,16 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         com.example.todolist.WindowInsetsHelper.applyTopBottomInsets(binding.root)
+
+        // Android 16 hedeflendiğinde onBackPressed() çağrılmaz; geri tuşu dispatcher ile ele alınır
+        onBackPressedDispatcher.addCallback(
+                this,
+                object : OnBackPressedCallback(true) {
+                    override fun handleOnBackPressed() {
+                        finish()
+                    }
+                }
+        )
 
         currentListId = intent.getStringExtra("LIST_ID") ?: intent.getStringExtra("listId") ?: "default"
         listName = intent?.getStringExtra("LIST_NAME") ?: "GÜNLÜK/HAFTALIK"
@@ -759,12 +770,6 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
     }
-    @Deprecated("This method has been deprecated in favor of using the.", ReplaceWith("finish()"))
-    @SuppressLint("MissingSuperCall")
-    override fun onBackPressed() {
-        finish()
-    }
-
     private fun showDailyView() {
         // ViewBinding işe yaramıyorsa direkt:
         findViewById<View>(R.id.includeDaily).visibility = View.VISIBLE

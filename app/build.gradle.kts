@@ -7,14 +7,14 @@ plugins {
 
 android {
     namespace = "com.example.todolist"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.yusufulgen.todolist"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 9
-        versionName = "1.7"
+        targetSdk = 36
+        versionCode = 10
+        versionName = "1.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -20,6 +20,13 @@ object ReleaseNotes {
         private val notes =
                 listOf(
                         ReleaseNote(
+                                version = "1.8",
+                                features =
+                                        listOf(
+                                                "Android 16 uyumluluğu sağlandı."
+                                        )
+                        ),
+                        ReleaseNote(
                                 version = "1.7",
                                 features =
                                         listOf(
